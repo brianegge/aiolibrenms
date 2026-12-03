@@ -11,7 +11,7 @@ async def test_get_devices(mock_librenms_with_data, snapshot: SnapshotAssertion)
     """Test async_get_devices."""
     api = await mock_librenms_with_data()
     devices = await api.devices.async_get_devices()
-    assert len(devices) == 8
+    assert len(devices) == 10
     assert devices == snapshot
 
 
@@ -36,6 +36,18 @@ async def test_get_device_with_null_fields(
     assert device.os is None
     assert device.sys_name is None
     assert device == snapshot
+
+
+async def test_get_device_with_null_hardware(
+    mock_librenms_with_data, snapshot: SnapshotAssertion
+):
+    """Test async_get_device with hardware NULL, which must not become "None"."""
+    api = await mock_librenms_with_data()
+    for device_id in ("32", "33"):
+        device = await api.devices.async_get_device(device_id)
+        assert isinstance(device, LibrenmsDeviceInfo)
+        assert device.hardware is None
+        assert device == snapshot
 
 
 async def test_get_device_availabilities(

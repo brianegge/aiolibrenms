@@ -19,7 +19,6 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
     disable_notify: bool
     disabled: bool
     display: str
-    hardware: str
     hostname: str
     ignore_status: bool
     ignore: bool
@@ -46,6 +45,8 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
     dependency_parent_id: str | None = field(default=None)
     display_template: str | None = field(default=None)
     features: str | None = field(default=None)
+    # null when librenms could not identify the hardware, on snmp devices too
+    hardware: str | None = field(default=None)
     icon: str | None = field(default=None)
     inserted: datetime | None = field(default=None)
     ip: str | None = field(default=None)
