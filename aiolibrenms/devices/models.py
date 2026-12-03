@@ -45,7 +45,7 @@ class LibrenmsDeviceInfo(DataClassJSONMixin):
     dependency_parent_id: str | None = field(default=None)
     display_template: str | None = field(default=None)
     features: str | None = field(default=None)
-    # null for devices without snmp support, f.e. a device discovered by ping only
+    # null when librenms could not identify the hardware, on snmp devices too
     hardware: str | None = field(default=None)
     icon: str | None = field(default=None)
     inserted: datetime | None = field(default=None)
